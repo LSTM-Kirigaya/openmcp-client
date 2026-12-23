@@ -135,10 +135,10 @@ export const llms = [
 		id: 'minimax',
 		name: 'MiniMax',
 		baseUrl: 'https://api.minimax.io/v1',
-		models: ['MiniMax-M3', 'MiniMax-M2.7', 'MiniMax-M2.7-highspeed'],
+		models: ['MiniMax-M3', 'MiniMax-M4', 'MiniMax-M2.7', 'MiniMax-M2.7-highspeed'],
 		provider: 'MiniMax',
 		isOpenAICompatible: true,
-		description: 'MiniMax large language models with 204K context window',
+		description: 'MiniMax large language models',
 		website: 'https://www.minimaxi.com',
 		userToken: '',
 		userModel: 'MiniMax-M3'

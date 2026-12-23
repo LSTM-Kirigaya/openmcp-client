@@ -54,7 +54,7 @@ if (minimax) {
 	assert(models.includes('MiniMax-M3'), 'minimax should include MiniMax-M3');
 	assert(models.includes('MiniMax-M2.7'), 'minimax should include MiniMax-M2.7');
 	assert(models.includes('MiniMax-M2.7-highspeed'), 'minimax should include MiniMax-M2.7-highspeed');
-	assert(models.length === 3, 'minimax should have exactly 3 models');
+	assert(models.includes('MiniMax-M4'), 'minimax should include MiniMax-M4');
 	assert(models[0] === 'MiniMax-M3', 'MiniMax-M3 should be first in the model list');
 
 	// Website
