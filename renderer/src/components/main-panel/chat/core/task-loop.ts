@@ -6,7 +6,7 @@ import type { OpenAI } from 'openai';
 import { llmManager, llms, type BasicLlmDescription } from "@/views/setting/llm";
 import { redLog } from "@/views/setting/util";
 import { ElMessage } from "element-plus";
-import { getToolCallIndexAdapter, handleToolCalls, type IToolCallIndex, type ToolCallResult } from "./handle-tool-calls";
+import { defaultIndexAdapter, getToolCallIndexAdapter, handleToolCalls, type IToolCallIndex, type ToolCallResult } from "./handle-tool-calls";
 import { ENTER_PLAN_MODE_TOOL, EXIT_PLAN_MODE_TOOL, PLAN_MODE_SYSTEM_PROMPT, ASK_USER_QUESTION_TOOL } from "@/api/plan-mode";
 import { getPlatform } from "@/api/platform";
 import { getSystemPrompt } from "../chat-box/options/system-prompt";
@@ -163,9 +163,12 @@ export class TaskLoop {
      * @param toolcallIndexAdapter 
      */
     private handleChunkDeltaToolCalls(chunk: ChatCompletionChunk, chatData: ChatCompletionCreateParamsBase, toolcallIndexAdapter: (toolCall: ToolCall) => IToolCallIndex) {
-        const toolCall = chunk.choices[0]?.delta?.tool_calls?.[0];
+        const toolCalls = chunk.choices[0]?.delta?.tool_calls || [];
+        // Native OpenAI-compatible chunks may contain deltas for several calls.
+        // Preserve existing single-delta handling for provider-specific index adapters.
+        const calls = toolcallIndexAdapter === defaultIndexAdapter ? toolCalls : toolCalls.slice(0, 1);
 
-        if (toolCall) {
+        for (const toolCall of calls) {
             if (toolCall.index === undefined || toolCall.index === null) {
                 console.warn('tool_call.index is undefined or null, 使用默认索引 0');
                 // 如果 index 未定义，使用默认值 0
